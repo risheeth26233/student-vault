@@ -42,6 +42,8 @@ jobs:
         working-directory: backend
       - run: npm test && npm run typecheck && npm run lint && npm run build
         working-directory: backend
+      - run: node --import tsx --test src/routes/academic-planning.postgres.test.ts
+        working-directory: backend
       - run: npm ci
         working-directory: frontend
       - run: npm test -- --pool=threads --maxWorkers=1 --no-file-parallelism && npm run lint
@@ -51,6 +53,11 @@ jobs:
         env:
           NODE_ENV: production
       - run: git diff --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci && npm test && npm run typecheck && npm run lint && npm run bundle:android
+        working-directory: mobile
       - name: Build deployable Node and Python release image
         run: docker build --tag student-vault-release .
       - name: Stop isolated PostgreSQL

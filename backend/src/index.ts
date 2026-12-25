@@ -11,6 +11,7 @@ import { initializeSearchProvider } from "./services/search.js";
 import { initializeImageProvider } from "./services/images.js";
 import { initializeOcrProvider } from "./services/ocr.js";
 import { healthRoutes } from "./routes/health.js";
+import { academicPlanningRoutes } from "./routes/academic-planning.js";
 import { readinessRoutes } from "./routes/readiness.js";
 import { aiRoutes } from "./routes/ai.js";
 import { aiStudyRoutes } from "./routes/ai-study.js";
@@ -91,6 +92,7 @@ await app.register(clerkWebhookRoutes);
 await app.register(syncRoutes);
 await app.register(teacherRoutes);
 await app.register(profileRoutes);
+await app.register(academicPlanningRoutes);
 
 // Global error handler
 app.setErrorHandler<FastifyError>((error, request, reply) => {

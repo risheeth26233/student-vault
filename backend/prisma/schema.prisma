@@ -74,6 +74,7 @@ model User {
   role          UserRole  @default(student)
 
   profile       Profile?
+  timetable     TimetableEntry[]
   topics        Topic[]
   attendanceSubjects AttendanceSubject[]
   resources     Resource[]
@@ -173,10 +174,28 @@ model Profile {
   userId    String   @unique
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   name      String   @db.VarChar(40)
+  institution String? @db.VarChar(120)
+  program     String? @db.VarChar(120)
+  semester    Int?
+  attendanceTarget Int?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@map("profiles")
+}
+
+model TimetableEntry {
+  id          String @id @default(cuid())
+  userId      String
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject     String @db.VarChar(80)
+  location    String @default("") @db.VarChar(120)
+  weekday     Int
+  startMinute Int
+  endMinute   Int
+
+  @@index([userId, weekday, startMinute])
+  @@map("timetable_entries")
 }
 
 model Topic {

@@ -66,6 +66,8 @@ See [deployment and recovery](docs/DEPLOYMENT.md) for account connection, databa
 
 ## Current implementation status
 
+The Student Central Hub has a native Expo client under `mobile/` with Home, Vault, Planner, Insights, and Profile. The web and native clients use the same Fastify backend and Clerk account. See [mobile setup and build instructions](mobile/README.md) for device prerequisites and verification status.
+
 The roadmap has exactly seven phases. Phases 1–6 are implemented with automated coverage; teacher/intervention persistence and both migrations passed against isolated PostgreSQL locally and in prior CI. Phase 7 release hardening is in progress. The public environment passed read-only HTTP checks, but live Clerk sign-in, public persistence, browser workflows and external AI/OCR remain unverified. No remote Neon migration is claimed. See [the progress record](docs/PROJECT_PROGRESS.md) for evidence, historical checkpoints and limitations.
 
 The React application under `frontend/` is the primary app at `/app`; the legacy root application remains preserved. Teacher and student APIs enforce role and object ownership on the backend. See [frontend setup](frontend/README.md) and [backend setup](backend/README.md).

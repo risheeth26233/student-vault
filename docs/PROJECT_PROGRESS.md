@@ -1,6 +1,13 @@
 # Student-Vault + GuruGraph Project Progress
 
-Last verified: 2026-11-20
+Last verified: 2026-12-25
+
+## Student Central Hub mobile milestone — 2026-12-25
+
+- Added an Expo SDK 58 Android/iOS client with Clerk hosted sign-in, SecureStore token caching, authenticated Fastify API calls, and Home, Vault, Planner, Insights and Profile tabs. The server adds account-owned timetable CRUD and profile preferences; a migration and PostgreSQL isolation tests cover the new storage. Web and mobile use shared API types. The web client remains intact.
+- Mobile verification after a clean `npm ci`: 2 logic/API tests passed; TypeScript, ESLint, Expo bundled dependency validation and Android JavaScript export passed. The web production build passed earlier in this work. Backend tests and the new isolated PostgreSQL integration tests passed earlier in this work. The full frontend test rerun was stopped after several minutes without test output, so this checkpoint does not claim a fresh full-suite pass.
+- A native APK is not produced. `assembleDebug` failed on an incompatible lock file in the shared Gradle cache; retrying with an isolated project cache could not download Gradle because `services.gradle.org` timed out. Clerk sign-in, live account data, device UX and publishing were not verified; the existing public service returned HTTP 429 during read-only checks. Mobile API requests require network access and mobile has not yet ported uploads, push, handwriting, AI or teacher workflows. No database URL outside the disposable local test database was contacted.
+- The feature branch is `codex/student-central-hub`; preserve the existing untracked `demo-video/` work. The native cache and generated Android project are local build artifacts. Do not describe this milestone as a complete mobile parity or production release.
 
 ## Profile and notification polish — 2026-11-20
 
