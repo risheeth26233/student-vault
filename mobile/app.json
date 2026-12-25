@@ -6,7 +6,10 @@
     "version": "1.0.0",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "ios": { "bundleIdentifier": "com.studentvault.app", "supportsTablet": true },
+    "ios": {
+      "bundleIdentifier": "com.studentvault.app",
+      "supportsTablet": true
+    },
     "android": {
       "package": "com.studentvault.app",
       "blockedPermissions": [
@@ -15,10 +18,35 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.VIBRATE"
       ],
-      "adaptiveIcon": { "backgroundColor": "#177068", "foregroundImage": "./assets/android-icon-foreground.png" },
+      "adaptiveIcon": {
+        "backgroundColor": "#177068",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
       "predictiveBackGestureEnabled": true
     },
-    "plugins": ["expo-router", "@clerk/expo", "expo-secure-store"],
-    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#177068" }
+    "plugins": [
+      "expo-router",
+      "@clerk/expo",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#177068"
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "0d2e6405-fce5-430e-9a25-5b7beb75b0b0"
+      }
+    },
+    "owner": "risheeth_23"
   }
 }
