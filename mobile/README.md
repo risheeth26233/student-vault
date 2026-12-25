@@ -14,6 +14,14 @@ Run `npm test`, `npm run typecheck`, `npm run lint`, and `npm run bundle:android
 
 For EAS, link the app to the authorized Expo project from `mobile/`. Use `npx eas-cli build --platform android --profile preview` for a signed APK or `--profile production` for an Android App Bundle. To install an APK on an attached emulator or device, use `adb install -r <path-to-apk>`. iOS uses the same bundle identifier and requires an Apple signing identity for device or distribution builds.
 
+## Android release status
+
+The `preview` profile is configured to request an installable APK. No APK has been built or published yet. Before starting Expo Build, link this app to the existing authorized Expo project (do not create a duplicate), set `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` in the Expo `preview` environment for the same Clerk instance as the backend, and register the Android package `com.studentvault.app` in Clerk Native applications with Native API enabled. The Expo `@clerk/expo` plugin registers the hosted-auth callback. The EAS build must also receive `EXPO_PUBLIC_API_URL=https://student-vault-467y.onrender.com`; API secrets remain server-side. A successful Android JavaScript export is not an APK.
+
+The current feature branch is `codex/student-central-hub`. CI passed for commit `39cf7a6`, including the mobile clean install, tests, typecheck, lint and Android bundle export. A follow-up added `expo-system-ui` and removed unused Android permissions; its mobile tests, lint, typecheck and Expo SDK dependency check pass locally. Cloud build, APK signing, installation, live Clerk authentication and live backend API access are still pending. `eas whoami` reports that the machine is not logged in, and this repository does not include an EAS project ID. Expo account sign-in is required before linking the existing project or starting a cloud build. The public readiness endpoint did not connect during the latest read-only check. Do not publish an APK link until an actual APK exists and its build is verified.
+
+The current npm audit reports four moderate findings across the Expo/Clerk dependency chain and `minimatch`; it offers major downgrades to older Expo and Clerk versions. Those downgrades were not applied because the app is pinned to Expo SDK 58. Recheck the audit when SDK-compatible patched versions are available.
+
 ## Current coverage
 
 | Area | Available in this client |
