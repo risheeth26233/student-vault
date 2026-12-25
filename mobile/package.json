@@ -40,7 +40,8 @@
     "test": "node --test src/academic.test.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "bundle:android": "expo export --platform android"
+    "bundle:android": "expo export --platform android",
+    "e2e:android": "maestro test .maestro/android-smoke.yaml"
   },
   "private": true,
   "type": "module"
