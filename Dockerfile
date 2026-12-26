@@ -12,6 +12,7 @@ WORKDIR /workspace/frontend
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
+COPY shared/ /workspace/shared/
 ARG CLERK_PUBLISHABLE_KEY
 ENV VITE_CLERK_PUBLISHABLE_KEY=$CLERK_PUBLISHABLE_KEY
 RUN npm run build

@@ -1,0 +1,8 @@
+appId: com.studentvault.app
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Student-Vault"
+- assertVisible: "Your academic workspace"
+- assertVisible: "Sign in"
+- assertVisible: "Create an account"

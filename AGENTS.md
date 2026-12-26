@@ -239,6 +239,8 @@ R2_PUBLIC_URL=...
 
 ## Git Safety Rules
 
+- For each completed and verified implementation milestone, review the diff and scan staged files for secrets. Commit only intended changes and push to the existing GitHub repository without a separate prompt. Verify the remote commit. Use a feature branch and the established review workflow when protection requires it. Never push unfinished or failing code to main, force-push, or include credentials, student data, generated binaries, or unrelated work.
+
 - Never delete legacy frontend (`index.html`, `script.js`, `api.js`, `styles.css`, `sw.js`)
 - Never delete React frontend (`frontend/`)
 - Never reset repository
